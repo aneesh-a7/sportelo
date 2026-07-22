@@ -49,8 +49,11 @@ def test_group_knockout_two_groups_of_two(dummy_sim):
 
 
 def test_group_knockout_rejects_non_power_of_two_advancers():
+    # 3 groups * 1 automatic advancer = 3, not a power of two, and no
+    # wildcard_slots to round it out.
+    groups = {"A": ["T1", "T2"], "B": ["T3", "T4"], "C": ["T5", "T6"]}
     with pytest.raises(ValueError):
-        GroupKnockoutFormat({"A": ["T1", "T2", "T3"], "B": ["T4", "T5", "T6"]}, advance_per_group=1)
+        GroupKnockoutFormat(groups, advance_per_group=1)
 
 
 def test_group_knockout_wildcard_slots_reach_power_of_two(dummy_sim):
