@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sportelo"
+version = "0.1.0"
+description = "Elo rating engine, Monte Carlo tournament simulator, and calibration toolkit for any sport"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Aneesh Amirineni" }]
+dependencies = []
+
+[project.optional-dependencies]
+fast = ["numpy>=1.24"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+sportelo = "sportelo.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["sportelo*"]

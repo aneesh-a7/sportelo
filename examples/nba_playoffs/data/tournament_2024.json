@@ -1,0 +1,11 @@
+{
+  "format": "single_elim",
+  "best_of": 7,
+  "seeds": [
+    "Boston Celtics", "Miami Heat", "Cleveland Cavaliers", "Orlando Magic",
+    "New York Knicks", "Philadelphia 76ers", "Milwaukee Bucks", "Indiana Pacers",
+    "Oklahoma City Thunder", "New Orleans Pelicans", "Los Angeles Clippers", "Dallas Mavericks",
+    "Denver Nuggets", "Los Angeles Lakers", "Minnesota Timberwolves", "Phoenix Suns"
+  ],
+  "round_labels": ["first_round", "conference_semifinals", "conference_finals", "finals"]
+}

@@ -1,0 +1,10 @@
+{
+  "date": "date",
+  "home": "home_team",
+  "away": "away_team",
+  "home_score": "home_score",
+  "away_score": "away_score",
+  "category": "tournament",
+  "neutral": "neutral",
+  "season": null
+}

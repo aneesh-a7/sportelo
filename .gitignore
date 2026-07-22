@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+.venv/
+venv/
+
+# generated example outputs (reproduce with the CLI, not committed)
+examples/*/ratings*.json
+examples/*/backtest_report.html
+examples/*/backtest.json
+examples/*/sim_results.json
+examples/*/sim_2024.json
+examples/*/bracket*.html
