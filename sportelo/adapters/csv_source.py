@@ -22,7 +22,7 @@ MISSING_SCORE_MARKERS = {"", "NA", "N/A", "None"}
 DEFAULT_TRUE_VALUES = {"TRUE", "true", "True", "1", "Y", "yes", "Yes"}
 
 
-def load_matches(path, columns=None, registry=None, encoding="utf-8"):
+def load_matches(path, columns=None, registry=None, encoding="utf-8", neutral_values=None):
     """Read a CSV of match results into a list of Match objects.
 
     `columns` overrides column names per logical field (see
@@ -30,8 +30,13 @@ def load_matches(path, columns=None, registry=None, encoding="utf-8"):
     `registry`, if given, canonicalizes team names via
     `TeamRegistry.canonicalize` and raises loudly on any name it doesn't
     recognize, rather than silently seeding a fresh rating for a typo.
+    `neutral_values` overrides which values of the neutral column mean
+    "neutral site" (default is boolean-ish TRUE/1/yes). NFL data, for
+    example, uses a `location` column where "Neutral" is the flag and
+    "Home" is not, so pass `{"Neutral"}`.
     """
     cols = {**DEFAULT_COLUMNS, **(columns or {})}
+    truthy = neutral_values if neutral_values is not None else DEFAULT_TRUE_VALUES
     matches = []
     with open(path, encoding=encoding, newline="") as f:
         for row in csv.DictReader(f):
@@ -48,7 +53,7 @@ def load_matches(path, columns=None, registry=None, encoding="utf-8"):
 
             neutral = False
             if cols["neutral"]:
-                neutral = row.get(cols["neutral"], "") in DEFAULT_TRUE_VALUES
+                neutral = row.get(cols["neutral"], "") in truthy
 
             matches.append(
                 Match(

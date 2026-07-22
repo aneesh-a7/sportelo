@@ -44,3 +44,11 @@ class TournamentFormat(ABC):
         if self.is_complete(state):
             return {self.winner(state): "champion"}
         return {}
+
+    def metrics(self, state):
+        """Return {team: {metric_name: numeric_value}} for a finished run,
+        e.g. {team: {"wins": 11}}. The Monte Carlo engine averages these
+        across all runs, giving projections like expected win totals. The
+        default reports nothing; formats with a meaningful per-team number
+        (a league's win/point totals) should override this."""
+        return {}

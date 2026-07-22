@@ -17,19 +17,23 @@ generalizing them is what this repo is. The World Cup is now the flagship
 [`examples/nba_playoffs`](examples/nba_playoffs) for the same code
 predicting a completely different sport.
 
-## Two sports, one library
+## Three sports, one library
 
-|                    | [World Cup 2026](examples/world_cup_2026) | [NBA Playoffs](examples/nba_playoffs) |
-|--------------------|--------------------------------------------|----------------------------------------|
-| Format             | `group_knockout` (12 groups, top 2 + 8 best thirds) | `single_elim`, best-of-7 series |
-| Training data      | 49,521 matches, 1872–2026 | 90 playoff series, 2019–2024 |
-| Draws?             | Yes (empirical draw model) | No |
-| Backtest           | 2006–2022 World Cups, no-leakage | 2020–2024 postseasons, no-leakage |
-| Name-mismatch bugs caught | 2 (`USA`/`United States`, `Bosnia & Herzegovina`/`Bosnia and Herzegovina`) | 0 found (small, clean dataset) |
+|                    | [World Cup 2026](examples/world_cup_2026) | [NBA Playoffs](examples/nba_playoffs) | [NFL](examples/nfl) |
+|--------------------|--------------------------------------------|----------------------------------------|----------------------|
+| Format             | `group_knockout` (12 groups, top 2 + 8 best thirds) | `single_elim`, best-of-7 series | `round_robin` (real schedule) + `conference_playoff` (byes, reseeding) |
+| Training data      | 49,521 matches, 1872–2026 | 90 playoff series, 2019–2024 | 7,276 games, 1999–2025 |
+| Draws?             | Yes (empirical draw model) | No | Rare (0.2%, modeled) |
+| Home advantage     | Neutral tournament | Higher seed hosts | 48 Elo pts, home + higher seed |
+| Backtest           | 2006–2022 World Cups, no-leakage | 2020–2024 postseasons, no-leakage | 2020–2025 seasons, no-leakage |
+| Name-mismatch bugs caught | 2 (`USA`/`United States`, `Bosnia & Herzegovina`/`Bosnia and Herzegovina`) | 0 found (small, clean dataset) | 3 relocated franchises (`SD`→`LAC`, `OAK`→`LV`, `STL`→`LA`) |
 
-Neither example has any sport-specific code outside its own `examples/`
+No example has any sport-specific code outside its own `examples/`
 directory. `sportelo/core`, `sportelo/formats`, `sportelo/adapters`, and
-`sportelo/viz` don't know soccer from basketball.
+`sportelo/viz` don't know soccer from basketball from football. The NFL
+example projects both regular-season win totals (off the real, unbalanced
+schedule) and a full playoff run (7 seeds per conference, first-round
+byes, reseeding, neutral-site final).
 
 ## Quickstart
 
@@ -78,10 +82,12 @@ sportelo/
 │   ├── calibration.py   # Brier score, log-loss, calibration curve, baselines
 │   └── normalize.py     # team name canonicalization (the USA/United States fix, generalized)
 ├── formats/
-│   ├── base.py           # TournamentFormat interface
-│   ├── single_elim.py    # bracket knockout (NCAA, NBA/NFL playoffs)
-│   ├── group_knockout.py # group stage -> knockout, with wildcard slots (World Cup, Euros)
-│   └── round_robin.py    # league table (Premier League, NBA regular season)
+│   ├── base.py               # TournamentFormat interface
+│   ├── single_elim.py        # fixed-slot bracket knockout (NCAA, power-of-two draws)
+│   ├── group_knockout.py     # group stage -> knockout, with wildcard slots (World Cup, Euros)
+│   ├── round_robin.py        # league table, all-pairs or a real fixture list (NFL, Premier League)
+│   ├── seeded_bracket.py     # reseeding knockout with byes (higher seed plays lowest survivor)
+│   └── conference_playoff.py # two seeded brackets -> neutral-site final (NFL playoffs)
 ├── adapters/
 │   ├── schema.py         # canonical Match dataclass
 │   └── csv_source.py     # generic CSV ingestion, configurable columns

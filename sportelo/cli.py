@@ -10,12 +10,14 @@ import json
 import sys
 
 from sportelo.adapters.csv_source import load_matches
-from sportelo.core.backtest import run_backtest, soccer_draw_model
+from sportelo.core.backtest import nfl_draw_model, run_backtest, soccer_draw_model
 from sportelo.core.elo import EloConfig, fit as fit_elo, margin_of_victory_multiplier
 from sportelo.core.montecarlo import simulate as run_simulation
 from sportelo.core.normalize import TeamRegistry
+from sportelo.formats.conference_playoff import ConferencePlayoffFormat
 from sportelo.formats.group_knockout import GroupKnockoutFormat
 from sportelo.formats.round_robin import RoundRobinFormat
+from sportelo.formats.seeded_bracket import SeededBracketFormat
 from sportelo.formats.single_elim import SingleElimFormat
 from sportelo.viz.bracket_html import build_bracket_html
 from sportelo.viz.calibration_chart import render_report_html
@@ -28,6 +30,7 @@ MOV_PRESETS = {
 DRAW_MODELS = {
     "none": None,
     "soccer": soccer_draw_model,
+    "nfl": nfl_draw_model,
 }
 
 
@@ -90,14 +93,36 @@ def _build_format(spec):
         return RoundRobinFormat(
             spec["teams"],
             double_round=spec.get("double_round", True),
+            fixtures=spec.get("fixtures"),
+        )
+    if kind == "seeded_bracket":
+        return SeededBracketFormat(
+            spec["seeds"],
+            byes=spec.get("byes", 0),
+            best_of=spec.get("best_of", 1),
+            round_labels=spec.get("round_labels"),
+        )
+    if kind == "conference_playoff":
+        return ConferencePlayoffFormat(
+            spec["conferences"],
+            byes=spec.get("byes", 0),
+            best_of=spec.get("best_of", 1),
+            round_labels=spec.get("round_labels"),
+            conference_label=spec.get("conference_label", "won_conference"),
+            final_label=spec.get("final_label", "champion"),
         )
     raise ValueError(f"unknown tournament format {kind!r}")
 
 
-def cmd_fit(args):
+def _load_matches(args):
     registry = _build_registry(args)
     columns = _load_json(args.columns_file) if args.columns_file else None
-    matches = load_matches(args.data, columns=columns, registry=registry)
+    neutral_values = set(args.neutral_values) if args.neutral_values else None
+    return load_matches(args.data, columns=columns, registry=registry, neutral_values=neutral_values)
+
+
+def cmd_fit(args):
+    matches = _load_matches(args)
     if not matches:
         sys.exit(f"no matches loaded from {args.data}")
 
@@ -121,9 +146,7 @@ def cmd_fit(args):
 
 
 def cmd_backtest(args):
-    registry = _build_registry(args)
-    columns = _load_json(args.columns_file) if args.columns_file else None
-    matches = load_matches(args.data, columns=columns, registry=registry)
+    matches = _load_matches(args)
     if not matches:
         sys.exit(f"no matches loaded from {args.data}")
 
@@ -134,6 +157,10 @@ def cmd_backtest(args):
 
         def predicate(m, t=t):
             if "category" in t and m.category != t["category"]:
+                return False
+            if "categories" in t and m.category not in t["categories"]:
+                return False
+            if "season" in t and m.season != str(t["season"]):
                 return False
             if "date_prefix" in t and not m.date.startswith(t["date_prefix"]):
                 return False
@@ -170,6 +197,14 @@ def cmd_simulate(args):
     spec = _load_json(args.tournament)
     fmt = _build_format(spec)
 
+    # Home advantage must match what the ratings were fit with, or the
+    # non-neutral odds won't be self-consistent. Default to the value
+    # stored in the ratings file; --home-advantage overrides it.
+    if args.home_advantage is not None:
+        home_advantage = args.home_advantage
+    else:
+        home_advantage = ratings_doc.get("config", {}).get("home_advantage", 0.0)
+
     result = run_simulation(
         fmt,
         ratings,
@@ -177,6 +212,7 @@ def cmd_simulate(args):
         seed=args.seed,
         neutral=args.neutral,
         draw_model=DRAW_MODELS[args.draw_model],
+        home_advantage=home_advantage,
     )
 
     out = {
@@ -187,13 +223,26 @@ def cmd_simulate(args):
             for t, stages in result.stage_counts.items()
         },
     }
+    metric_averages = result.metric_averages()
+    if metric_averages:
+        out["projected"] = {
+            t: {name: round(val, 2) for name, val in metrics.items()}
+            for t, metrics in metric_averages.items()
+        }
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=2, sort_keys=True)
 
-    ranked = sorted(out["champion_odds"].items(), key=lambda kv: -kv[1])[:10]
     print(f"{result.runs:,} simulations -> {args.out}")
-    for team, p in ranked:
-        print(f"  {team:<20} {p:.1%}")
+    if metric_averages and "wins" in next(iter(metric_averages.values())):
+        # A league-style run: rank by projected wins, the natural output.
+        ranked = sorted(metric_averages.items(), key=lambda kv: -kv[1]["wins"])[:12]
+        for team, m in ranked:
+            title = result.win_prob(team)
+            print(f"  {team:<20} {m['wins']:>5.1f} proj wins   ({title:.1%} best record)")
+    else:
+        ranked = sorted(out["champion_odds"].items(), key=lambda kv: -kv[1])[:12]
+        for team, p in ranked:
+            print(f"  {team:<20} {p:.1%}")
 
 
 def cmd_build_bracket(args):
@@ -231,6 +280,8 @@ def _add_data_args(p):
     p.add_argument("--data", required=True, help="CSV of historical match results")
     p.add_argument("--aliases", help="JSON team-name alias file (see data/aliases/*.json)")
     p.add_argument("--columns-file", help="JSON column-name overrides for the CSV")
+    p.add_argument("--neutral-values", nargs="+",
+                   help="values of the neutral column that mean neutral site (e.g. Neutral)")
 
 
 def _add_elo_args(p):
@@ -267,7 +318,12 @@ def build_parser():
     p.add_argument("--tournament", required=True, help="JSON tournament format spec")
     p.add_argument("--runs", type=int, default=10_000)
     p.add_argument("--seed", type=int, default=None)
-    p.add_argument("--neutral", action=argparse.BooleanOptionalAction, default=True)
+    p.add_argument("--neutral", action=argparse.BooleanOptionalAction, default=True,
+                   help="neutral site for every match (default); --no-neutral applies "
+                        "home advantage to the home/higher-seeded side")
+    p.add_argument("--home-advantage", type=float, default=None,
+                   help="Elo home-field bump for non-neutral matches; defaults to the "
+                        "value stored in the ratings file")
     p.add_argument("--draw-model", choices=sorted(DRAW_MODELS), default="none")
     p.add_argument("--out", required=True)
     p.set_defaults(func=cmd_simulate)

@@ -1,0 +1,12 @@
+{
+  "format": "conference_playoff",
+  "byes": 1,
+  "best_of": 1,
+  "round_labels": ["wildcard", "divisional", "conference_championship"],
+  "conference_label": "won_conference",
+  "final_label": "champion",
+  "conferences": {
+    "AFC": ["DEN", "NE", "JAX", "HOU", "BUF", "PIT", "LAC"],
+    "NFC": ["SEA", "CHI", "PHI", "CAR", "LA", "SF", "GB"]
+  }
+}

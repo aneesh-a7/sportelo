@@ -31,6 +31,17 @@ def soccer_draw_model(win_prob):
     return min(0.34, max(0.12, draw))
 
 
+def nfl_draw_model(win_prob):
+    """NFL ties are vanishingly rare (about 0.2% of games in 1999-2025,
+    all in the regular season since playoff games can't end tied). Modeled
+    as a small probability that peaks for perfectly even matchups. This
+    exists mainly so backtest scoring can represent the handful of real
+    ties without asserting a two-outcome world; it barely moves any
+    number."""
+    skew = abs(2 * win_prob - 1)
+    return min(0.004, max(0.0005, 0.004 * (1 - skew)))
+
+
 def run_backtest(matches, targets, config=None, draw_model=None):
     """matches: full chronological match history (any date range) used to
     build up Elo, not just the matches being scored.

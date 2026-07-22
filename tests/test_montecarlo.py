@@ -43,6 +43,28 @@ def test_every_run_assigns_exactly_one_terminal_stage_per_team():
         assert sum(result.stage_counts[team].values()) == result.runs
 
 
+def test_round_robin_projects_average_wins():
+    from sportelo.formats.round_robin import RoundRobinFormat
+
+    fmt = RoundRobinFormat(["Strong", "Weak"], double_round=True)
+    ratings = {"Strong": 1900, "Weak": 1400}
+    result = simulate(fmt, ratings, runs=1000, seed=11)
+
+    averages = result.metric_averages()
+    assert "wins" in averages["Strong"]
+    # Two head-to-head games per season; the strong team should average
+    # more wins than the weak one, and each team's win average sits in
+    # the valid [0, 2] range.
+    assert averages["Strong"]["wins"] > averages["Weak"]["wins"]
+    assert 0 <= averages["Weak"]["wins"] <= 2
+
+
+def test_metric_averages_empty_when_format_exposes_none():
+    fmt = SingleElimFormat(["A", "B"], round_labels=["final"])
+    result = simulate(fmt, {"A": 1600, "B": 1400}, runs=100, seed=1)
+    assert result.metric_averages() == {}
+
+
 def test_match_simulator_win_prob_matches_engine_expectation():
     engine = EloEngine()
     engine.ratings["A"] = 1600

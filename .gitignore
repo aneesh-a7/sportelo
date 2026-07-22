@@ -7,10 +7,11 @@ dist/
 .venv/
 venv/
 
-# generated example outputs (reproduce with the CLI, not committed)
+# generated example outputs (reproduce with the CLI, not committed).
+# Data files live under examples/*/data/ and are NOT matched by these.
 examples/*/ratings*.json
 examples/*/backtest_report.html
 examples/*/backtest.json
-examples/*/sim_results.json
-examples/*/sim_2024.json
+examples/*/sim*.json
+examples/*/*projection*.json
 examples/*/bracket*.html

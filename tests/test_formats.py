@@ -85,3 +85,27 @@ def test_round_robin_winner_and_standings(dummy_sim):
 def test_round_robin_entrants_matches_input_order():
     fmt = RoundRobinFormat(["Z", "Y", "X"])
     assert fmt.entrants() == ["Z", "Y", "X"]
+
+
+def test_round_robin_explicit_fixtures_only_plays_given_games(dummy_sim):
+    # Four teams, but a fixture list where D plays nobody. D earns zero
+    # points because it never took the field -- proving the explicit
+    # schedule (not an all-pairs default) drove the season. With dummy_sim
+    # (alphabetically-first wins): A beats B and C -> 6pts, B beats C ->
+    # 3pts, so A then B are the top two and D is stuck at the bottom.
+    fmt = RoundRobinFormat(
+        ["A", "B", "C", "D"],
+        fixtures=[("A", "B"), ("A", "C"), ("B", "C")],
+    )
+    state = fmt.initial_state()
+    state = fmt.simulate_round(state, dummy_sim)
+    assert state["points"]["D"] == 0
+    assert state["standings"][0] == "A"
+    assert state["standings"][1] == "B"
+    assert set(state["standings"][2:]) == {"C", "D"}
+
+
+def test_round_robin_fixtures_ignores_double_round(dummy_sim):
+    # With explicit fixtures, double_round shouldn't silently duplicate games.
+    fmt = RoundRobinFormat(["A", "B"], double_round=True, fixtures=[("A", "B")])
+    assert fmt._schedule() == [("A", "B")]

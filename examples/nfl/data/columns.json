@@ -1,0 +1,10 @@
+{
+  "date": "gameday",
+  "home": "home_team",
+  "away": "away_team",
+  "home_score": "home_score",
+  "away_score": "away_score",
+  "category": "game_type",
+  "neutral": "location",
+  "season": "season"
+}
