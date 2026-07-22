@@ -52,6 +52,14 @@ That's a working, clickable pick-em bracket from 49,521 real matches in
 three commands. Full walkthroughs (fit, backtest, simulate, build-bracket)
 for both examples are in their READMEs.
 
+## Showcase site
+
+[`site/`](site) is a four-page static dashboard — a landing page plus one
+per sport — built on top of the real, already-generated CLI output. No
+number on it is hand-typed; `site/build_site.py` reads the same JSON
+artifacts the examples produce. See [`site/README.md`](site/README.md) to
+regenerate it.
+
 ## How this differs from other sports prediction repos
 
 Most public Elo-for-sports projects are a single script, hardcoded to one

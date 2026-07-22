@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>World Cup 2026 — sportelo</title>
+<meta name="description" content="Elo fit on 49,521 international matches back to 1872. Backtested against five World Cups (2006–2022) with zero leakage: ratings are frozen the instant each tournament starts.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script defer src="js/site.js"></script>
+</head>
+<body>
+<nav class="nav">
+  <div class="container nav__bar">
+    <a class="wordmark" href="index.html">sportelo<span class="dot">.</span></a>
+    <div class="nav__links">
+      <a class="nav__link" href="index.html">Overview</a>
+      <a class="nav__link" href="world-cup.html" aria-current="page">World Cup</a>
+      <a class="nav__link" href="nba.html">NBA</a>
+      <a class="nav__link" href="nfl.html">NFL</a>
+    </div>
+    <a class="btn btn--outline" href="https://github.com/aneesh-a7/sportelo">
+      GitHub &rarr;
+    </a>
+  </div>
+</nav>
+
+<header class="page-head container reveal" data-reveal style="--i:0">
+  <div class="page-head__kicker">
+    <span class="pill">group_knockout format</span>
+    <span class="pill">20,000 Monte Carlo runs</span>
+  </div>
+  <h1>World Cup 2026</h1>
+  <p>Elo fit on 49,521 international matches back to 1872. Backtested against five World Cups (2006–2022) with zero leakage: ratings are frozen the instant each tournament starts.</p>
+</header>
+<section class="container reveal" data-reveal style="--i:1">
+  <div class="bento">
+    <div class="cell cell--span-3">
+      <div class="cell__head"><h3>Elo leaderboard</h3><span class="eyebrow">top 10</span></div>
+      <ul class="ranked-list"><li><span class="rank tnum">01</span><span class="name">Spain</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="value tnum">2329</span></li><li><span class="rank tnum">02</span><span class="name">Argentina</span><span class="bar-track"><span class="bar-fill" style="width:97%"></span></span><span class="value tnum">2252</span></li><li><span class="rank tnum">03</span><span class="name">England</span><span class="bar-track"><span class="bar-fill" style="width:94%"></span></span><span class="value tnum">2200</span></li><li><span class="rank tnum">04</span><span class="name">France</span><span class="bar-track"><span class="bar-fill" style="width:92%"></span></span><span class="value tnum">2143</span></li><li><span class="rank tnum">05</span><span class="name">Colombia</span><span class="bar-track"><span class="bar-fill" style="width:90%"></span></span><span class="value tnum">2089</span></li><li><span class="rank tnum">06</span><span class="name">Brazil</span><span class="bar-track"><span class="bar-fill" style="width:89%"></span></span><span class="value tnum">2076</span></li><li><span class="rank tnum">07</span><span class="name">Portugal</span><span class="bar-track"><span class="bar-fill" style="width:89%"></span></span><span class="value tnum">2063</span></li><li><span class="rank tnum">08</span><span class="name">Netherlands</span><span class="bar-track"><span class="bar-fill" style="width:88%"></span></span><span class="value tnum">2049</span></li><li><span class="rank tnum">09</span><span class="name">Morocco</span><span class="bar-track"><span class="bar-fill" style="width:87%"></span></span><span class="value tnum">2034</span></li><li><span class="rank tnum">10</span><span class="name">Belgium</span><span class="bar-track"><span class="bar-fill" style="width:87%"></span></span><span class="value tnum">2028</span></li></ul>
+    </div>
+    <div class="cell cell--span-3">
+      <div class="cell__head"><h3>Championship odds</h3><span class="eyebrow">leak-free</span></div>
+      <ul class="ranked-list"><li><span class="rank tnum">01</span><span class="name">Spain</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="value tnum">44.5%</span></li><li><span class="rank tnum">02</span><span class="name">Argentina</span><span class="bar-track"><span class="bar-fill" style="width:37%"></span></span><span class="value tnum">16.3%</span></li><li><span class="rank tnum">03</span><span class="name">England</span><span class="bar-track"><span class="bar-fill" style="width:22%"></span></span><span class="value tnum">9.9%</span></li><li><span class="rank tnum">04</span><span class="name">France</span><span class="bar-track"><span class="bar-fill" style="width:11%"></span></span><span class="value tnum">5.0%</span></li><li><span class="rank tnum">05</span><span class="name">Brazil</span><span class="bar-track"><span class="bar-fill" style="width:10%"></span></span><span class="value tnum">4.3%</span></li><li><span class="rank tnum">06</span><span class="name">Morocco</span><span class="bar-track"><span class="bar-fill" style="width:6%"></span></span><span class="value tnum">2.5%</span></li><li><span class="rank tnum">07</span><span class="name">Netherlands</span><span class="bar-track"><span class="bar-fill" style="width:6%"></span></span><span class="value tnum">2.5%</span></li><li><span class="rank tnum">08</span><span class="name">Colombia</span><span class="bar-track"><span class="bar-fill" style="width:5%"></span></span><span class="value tnum">2.2%</span></li></ul>
+    </div>
+    <div class="cell cell--span-4">
+      <div class="cell__head"><h3>Calibration</h3><span class="eyebrow">predicted vs. actual</span></div>
+      <div class="chart-wrap"><svg viewBox="0 0 520 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Calibration curve: predicted probability vs actual frequency">
+<rect x="0" y="0" width="520" height="320" fill="oklch(98.5% 0.004 250)"/>
+<line x1="44.0" y1="276.0" x2="476.0" y2="276.0" stroke="oklch(90% 0.008 250)"/>
+<line x1="44.0" y1="276.0" x2="44.0" y2="44.0" stroke="oklch(90% 0.008 250)"/>
+<line x1="44.0" y1="276.0" x2="476.0" y2="44.0" stroke="oklch(80% 0.012 250)" stroke-width="1.5" stroke-dasharray="3 4"/>
+<text x="44.0" y="294.0" fill="oklch(46% 0.014 256)" font-size="10.5" text-anchor="middle" font-family="JetBrains Mono, monospace">0</text>
+<text x="34.0" y="280.0" fill="oklch(46% 0.014 256)" font-size="10.5" text-anchor="end" font-family="JetBrains Mono, monospace">0</text>
+<text x="152.0" y="294.0" fill="oklch(46% 0.014 256)" font-size="10.5" text-anchor="middle" font-family="JetBrains Mono, monospace">25</text>
+<text x="34.0" y="222.0" fill="oklch(46% 0.014 256)" font-size="10.5" text-anchor="end" font-family="JetBrains Mono, monospace">25</text>
+<text x="260.0" y="294.0" fill="oklch(46% 0.014 256)" font-size="10.5" text-anchor="middle" font-family="JetBrains Mono, monospace">50</text>
+<text x="34.0" y="164.0" fill="oklch(46% 0.014 256)" font-size="10.5" text-anchor="end" font-family="JetBrains Mono, monospace">50</text>
+<text x="368.0" y="294.0" fill="oklch(46% 0.014 256)" font-size="10.5" text-anchor="middle" font-family="JetBrains Mono, monospace">75</text>
+<text x="34.0" y="106.0" fill="oklch(46% 0.014 256)" font-size="10.5" text-anchor="end" font-family="JetBrains Mono, monospace">75</text>
+<text x="476.0" y="294.0" fill="oklch(46% 0.014 256)" font-size="10.5" text-anchor="middle" font-family="JetBrains Mono, monospace">100</text>
+<text x="34.0" y="48.0" fill="oklch(46% 0.014 256)" font-size="10.5" text-anchor="end" font-family="JetBrains Mono, monospace">100</text>
+<polyline points="195.2,180.6 238.4,151.1 281.6,129.1 324.8,132.0 368.0,103.3 411.2,160.0" fill="none" stroke="oklch(58% 0.20 256)" stroke-width="2"/>
+<circle cx="195.2" cy="180.6" r="10.5" fill="oklch(58% 0.20 256)" fill-opacity="0.88"/>
+<circle cx="238.4" cy="151.1" r="9.4" fill="oklch(58% 0.20 256)" fill-opacity="0.88"/>
+<circle cx="281.6" cy="129.1" r="9.2" fill="oklch(58% 0.20 256)" fill-opacity="0.88"/>
+<circle cx="324.8" cy="132.0" r="9.1" fill="oklch(58% 0.20 256)" fill-opacity="0.88"/>
+<circle cx="368.0" cy="103.3" r="8.3" fill="oklch(58% 0.20 256)" fill-opacity="0.88"/>
+<circle cx="411.2" cy="160.0" r="5.0" fill="oklch(58% 0.20 256)" fill-opacity="0.88"/>
+<text x="476.0" y="312" fill="oklch(46% 0.014 256)" font-size="10" text-anchor="end" font-family="JetBrains Mono, monospace">predicted % (x) vs actual % (y)</text>
+<text x="44" y="16" fill="oklch(24% 0.02 258)" font-size="10" font-family="JetBrains Mono, monospace">dashed line = perfectly calibrated</text>
+</svg></div>
+      <p class="cell__note">320 matches scored &middot; 56.2% accuracy &middot;
+      log-loss 0.973</p>
+    </div>
+    <div class="cell cell--span-2">
+      <div class="cell__head"><h3>Brier vs. baselines</h3></div>
+      <div class="baseline-bars"><div class="baseline-bar baseline-bar--model"><span class="baseline-bar__label">sportelo</span><span class="baseline-bar__track"><span class="baseline-bar__fill" style="width:66%"></span></span><span class="baseline-bar__value tnum">0.574</span></div><div class="baseline-bar baseline-bar--baseline"><span class="baseline-bar__label">favorite-only</span><span class="baseline-bar__track"><span class="baseline-bar__fill" style="width:100%"></span></span><span class="baseline-bar__value tnum">0.875</span></div><div class="baseline-bar baseline-bar--baseline"><span class="baseline-bar__label">coin-flip</span><span class="baseline-bar__track"><span class="baseline-bar__fill" style="width:76%"></span></span><span class="baseline-bar__value tnum">0.667</span></div></div>
+      <p class="cell__note">Lower is better. Accuracy near the favorite baseline is expected
+      and honest &mdash; Brier is the real test.</p>
+    </div>
+    
+    
+      <div class="cell cell--span-2">
+        <div class="cell__head"><h3>Interactive bracket</h3></div>
+        <p style="color:var(--color-muted); font-size:var(--text-sm);">Click any matchup to
+        override the model's pick &mdash; everything downstream recalculates from the same odds.</p>
+        <p style="margin-top:var(--space-md);"><a class="btn btn--outline" href="../examples/world_cup_2026/bracket.html">Open bracket &rarr;</a></p>
+      </div>
+  </div>
+</section>
+<footer class="footer">
+  <div class="container footer__row">
+    <span class="wordmark">sportelo<span class="dot">.</span></span>
+    <span>Elo + Monte Carlo for any sport &mdash; stdlib only, zero dependencies.</span>
+    <div class="footer__links">
+      <a href="https://github.com/aneesh-a7/sportelo">Source</a>
+      <a href="https://github.com/aneesh-a7/sportelo#readme">Docs</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

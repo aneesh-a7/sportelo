@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>sportelo — Elo + Monte Carlo for any sport</title>
+<meta name="description" content="One Elo rating engine and Monte Carlo simulator, generalized across World Cup soccer, NBA playoffs, and NFL. Backtested, calibrated, zero dependencies.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script defer src="js/site.js"></script>
+</head>
+<body>
+<nav class="nav">
+  <div class="container nav__bar">
+    <a class="wordmark" href="index.html">sportelo<span class="dot">.</span></a>
+    <div class="nav__links">
+      <a class="nav__link" href="index.html" aria-current="page">Overview</a>
+      <a class="nav__link" href="world-cup.html">World Cup</a>
+      <a class="nav__link" href="nba.html">NBA</a>
+      <a class="nav__link" href="nfl.html">NFL</a>
+    </div>
+    <a class="btn btn--outline" href="https://github.com/aneesh-a7/sportelo">
+      GitHub &rarr;
+    </a>
+  </div>
+</nav>
+
+<header class="hero container reveal" data-reveal style="--i:0">
+  <div>
+    <div class="hero__figure tnum">0.488<span class="unit">Brier</span></div>
+    <p class="hero__headline">1,693 NFL games, 2020&ndash;2025, zero training-set leakage.</p>
+    <p>One Elo engine and one Monte Carlo simulator predict soccer, basketball, and
+    football &mdash; each sport is a data file and a tournament-format spec, not new
+    model code. Every number on this site comes from the CLI in this repo, run against
+    real match data.</p>
+    <div class="hero__meta">
+      <div class="hero__meta-item">World Cup<strong class="tnum">0.574</strong></div>
+      <div class="hero__meta-item">NBA<strong class="tnum">0.501</strong></div>
+      <div class="hero__meta-item">NFL<strong class="tnum">0.488</strong></div>
+      <div class="hero__meta-item">Dependencies<strong>0</strong></div>
+    </div>
+  </div>
+  <div class="code-card">
+    <div class="code-card__bar">
+      <span>backtest &mdash; nfl 2020&ndash;2025</span>
+      <span class="status-chip">REAL OUTPUT</span>
+    </div>
+    <div class="code-card__body"><pre><span class="tok-cmd">$ sportelo backtest</span> <span class="tok-flag">--data</span> nfl_games.csv <span class="tok-flag">--targets</span> targets.json
+
+scored <span class="tok-key">1,693</span> matches across 6 seasons, zero leakage
+  <span class="tok-mut">brier</span>=<span class="tok-key">0.4884</span>  <span class="tok-mut">accuracy</span>=<span class="tok-key">59.7%</span>
+  <span class="tok-mut">vs favorite-only</span>=<span class="tok-str">0.8057</span>
+  <span class="tok-mut">vs coin-flip</span>=<span class="tok-str">0.6667</span></pre></div>
+  </div>
+</header>
+<section class="container reveal" data-reveal style="--i:1">
+  <div class="stat-row">
+    <div class="stat-row__cell">
+      <p class="eyebrow">World Cup &middot; group_knockout</p>
+      <div class="stat-row__value tnum">0.574</div>
+      <p class="stat-row__sub">320 matches, 2006&ndash;2022 &middot; 56.2% accuracy</p>
+    </div>
+    <div class="stat-row__cell">
+      <p class="eyebrow">NBA playoffs &middot; single_elim</p>
+      <div class="stat-row__value tnum">0.501</div>
+      <p class="stat-row__sub">75 series, 2020&ndash;2024 &middot; 58.7% accuracy</p>
+    </div>
+    <div class="stat-row__cell">
+      <p class="eyebrow">NFL &middot; conference_playoff</p>
+      <div class="stat-row__value tnum">0.488</div>
+      <p class="stat-row__sub">1,693 games, 2020&ndash;2025 &middot; 59.7% accuracy</p>
+    </div>
+  </div>
+</section>
+<section class="section section--graphite">
+  <div class="container how-split">
+    <div class="how-split__text">
+      <h2>A TournamentFormat interface, not a sport-specific model</h2>
+      <p>The Monte Carlo engine only ever calls four methods &mdash; entrants, initial_state,
+      simulate_round, winner. It never knows whether it's resolving a 48-team World Cup
+      draw, a best-of-7 NBA series, or an NFL bracket with byes and reseeding. Adding a
+      sport means writing a data adapter and a format spec, not new model code.</p>
+    </div>
+    <dl class="fact-list">
+      <div><dt>Formats shipped</dt><dd>single_elim &middot; group_knockout &middot; round_robin
+        &middot; seeded_bracket &middot; conference_playoff</dd></div>
+      <div><dt>Changes per sport</dt><dd>A CSV, a team-alias file, a tournament-format spec.</dd></div>
+      <div><dt>Dependencies added per sport</dt><dd>Zero.</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="section__head">
+      <h2>Three real, leak-free forecasts</h2>
+    </div>
+    <div class="sport-grid">
+      <a class="sport-card" href="world-cup.html">
+        <p class="sport-card__kicker">SOCCER &middot; 49,521 matches trained</p>
+        <h3>World Cup 2026</h3>
+        <p>12 groups, top-2 plus 8 best thirds, into a 32-team knockout.</p>
+        <p class="sport-card__stat">Spain &middot; 44% to win it &rarr;</p>
+      </a>
+      <a class="sport-card" href="nba.html">
+        <p class="sport-card__kicker">BASKETBALL &middot; 90 playoff series trained</p>
+        <h3>NBA Playoffs</h3>
+        <p>Best-of-7 single elimination, 2024 bracket, fit on 2019&ndash;2023 only.</p>
+        <p class="sport-card__stat">Milwaukee &middot; 15% to win it &rarr;</p>
+      </a>
+      <a class="sport-card" href="nfl.html">
+        <p class="sport-card__kicker">FOOTBALL &middot; 7,276 games trained</p>
+        <h3>NFL</h3>
+        <p>Regular-season win totals plus a full playoff bracket with byes and reseeding.</p>
+        <p class="sport-card__stat">Seattle &middot; 21% to win the Super Bowl &rarr;</p>
+      </a>
+    </div>
+  </div>
+</section>
+<footer class="footer">
+  <div class="container footer__row">
+    <span class="wordmark">sportelo<span class="dot">.</span></span>
+    <span>Elo + Monte Carlo for any sport &mdash; stdlib only, zero dependencies.</span>
+    <div class="footer__links">
+      <a href="https://github.com/aneesh-a7/sportelo">Source</a>
+      <a href="https://github.com/aneesh-a7/sportelo#readme">Docs</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
